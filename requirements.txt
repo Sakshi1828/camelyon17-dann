@@ -1,0 +1,7 @@
+# Install PyTorch with CUDA first, from https://pytorch.org (e.g. the cu124 wheels), then:
+torch>=2.2
+torchvision>=0.17
+wilds>=2.0
+numpy
+scikit-learn
+matplotlib

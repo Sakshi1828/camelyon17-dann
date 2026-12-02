@@ -1,0 +1,6 @@
+C:\Users\ASUS\anaconda3\envs\fai\Lib\site-packages\wilds\datasets\camelyon17_dataset.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  self._y_array = torch.LongTensor(self._metadata_df['tumor'].values)
+id_val: acc 0.7137 (n=33560)
+val: acc 0.7719 (n=34904)
+test: acc 0.6833 (n=85054)
+wrote eval.json, features.npz, errors_test.png to runs\dann_lam1_frac0.01_s2

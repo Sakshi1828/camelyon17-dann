@@ -1,0 +1,43 @@
+skip (done): runs\erm_frac0.01_s0
+skip (done): runs\erm_frac0.01_s1
+skip (done): runs\erm_frac0.01_s2
+skip (done): runs\dann_lam1_frac0.01_s0
+skip (done): runs\dann_lam1_frac0.01_s1
+skip (done): runs\dann_lam1_frac0.01_s2
+skip (done): runs\erm_frac0.1_s0
+skip (done): runs\erm_frac0.1_s1
+skip (done): runs\erm_frac0.1_s2
+skip (done): runs\dann_lam1_frac0.1_s0
+skip (done): runs\dann_lam1_frac0.1_s1
+C:\Users\ASUS\anaconda3\envs\fai\python.exe train.py --method dann --lambda-max 1 --label-frac 0.1 --seed 2 --out runs --root C:/Users/ASUS/fai_data --no-download
+C:\Users\ASUS\anaconda3\envs\fai\Lib\site-packages\wilds\datasets\camelyon17_dataset.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  self._y_array = torch.LongTensor(self._metadata_df['tumor'].values)
+ep 0 step 200/4725 loss_y 0.3804 loss_d 1.3745 acc_d 0.594 lam 0.208
+ep 0 step 400/4725 loss_y 0.3640 loss_d 1.5926 acc_d 0.575 lam 0.399
+ep 0 step 600/4725 loss_y 0.3967 loss_d 2.2827 acc_d 0.553 lam 0.561
+ep 0 step 800/4725 loss_y 0.4476 loss_d 2.3342 acc_d 0.553 lam 0.689
+{"epoch": 0, "step": 945, "time_s": 151.0, "train_loss_y": 0.449912264391228, "train_acc": 0.8037037037037037, "id_val_acc": 0.81746126340882, "val_acc": 0.7806841622736649, "test_acc": 0.8247583887882992, "train_loss_d": 2.16652488178677, "train_domain_acc": 0.5545304232804232, "domain_chance": 0.436615526676178, "lambda_end": 0.7611493803756493, "disc_weight_norm": 108.32343602180481}
+ep 1 step 1000/4725 loss_y 0.4197 loss_d 1.3506 acc_d 0.523 lam 0.785
+ep 1 step 1200/4725 loss_y 0.4107 loss_d 1.3086 acc_d 0.524 lam 0.853
+ep 1 step 1400/4725 loss_y 0.4262 loss_d 1.4247 acc_d 0.523 lam 0.902
+ep 1 step 1600/4725 loss_y 0.4501 loss_d 1.4763 acc_d 0.520 lam 0.934
+ep 1 step 1800/4725 loss_y 0.4365 loss_d 1.4326 acc_d 0.521 lam 0.957
+{"epoch": 1, "step": 1890, "time_s": 119.4, "train_loss_y": 0.4297973680433142, "train_acc": 0.8179232804232804, "id_val_acc": 0.9083134684147794, "val_acc": 0.7923733669493468, "test_acc": 0.5365650057610459, "train_loss_d": 1.405962437612039, "train_domain_acc": 0.5180555555555556, "domain_chance": 0.436615526676178, "lambda_end": 0.9639527409801478, "disc_weight_norm": 105.75399279594421}
+ep 2 step 2000/4725 loss_y 0.3329 loss_d 1.2024 acc_d 0.520 lam 0.971
+ep 2 step 2200/4725 loss_y 0.3270 loss_d 1.1573 acc_d 0.514 lam 0.981
+ep 2 step 2400/4725 loss_y 0.3082 loss_d 1.1694 acc_d 0.482 lam 0.988
+ep 2 step 2600/4725 loss_y 0.2978 loss_d 1.1857 acc_d 0.471 lam 0.992
+ep 2 step 2800/4725 loss_y 0.2859 loss_d 1.1929 acc_d 0.462 lam 0.995
+{"epoch": 2, "step": 2835, "time_s": 120.4, "train_loss_y": 0.28310276380291693, "train_acc": 0.8891534391534391, "id_val_acc": 0.9272348033373063, "val_acc": 0.8036041714416686, "test_acc": 0.6734309967785171, "train_loss_d": 1.1925090256191435, "train_domain_acc": 0.4607473544973545, "domain_chance": 0.436615526676178, "lambda_end": 0.995044302434829, "disc_weight_norm": 104.64750599861145}
+ep 3 step 3000/4725 loss_y 0.2342 loss_d 1.2352 acc_d 0.428 lam 0.997
+ep 3 step 3200/4725 loss_y 0.2360 loss_d 1.2145 acc_d 0.433 lam 0.998
+ep 3 step 3400/4725 loss_y 0.2241 loss_d 1.2127 acc_d 0.427 lam 0.998
+ep 3 step 3600/4725 loss_y 0.2217 loss_d 1.2157 acc_d 0.425 lam 0.999
+{"epoch": 3, "step": 3780, "time_s": 118.6, "train_loss_y": 0.2205634055550767, "train_acc": 0.9146825396825397, "id_val_acc": 0.9395113230035756, "val_acc": 0.799994269997708, "test_acc": 0.639299738989348, "train_loss_d": 1.2112767027168678, "train_domain_acc": 0.42119708994708993, "domain_chance": 0.436615526676178, "lambda_end": 0.9993278792420024, "disc_weight_norm": 103.21700930595398}
+ep 4 step 3800/4725 loss_y 0.1765 loss_d 1.1676 acc_d 0.470 lam 0.999
+ep 4 step 4000/4725 loss_y 0.1808 loss_d 1.1933 acc_d 0.426 lam 1.000
+ep 4 step 4200/4725 loss_y 0.1872 loss_d 1.1853 acc_d 0.418 lam 1.000
+ep 4 step 4400/4725 loss_y 0.1973 loss_d 1.1848 acc_d 0.414 lam 1.000
+ep 4 step 4600/4725 loss_y 0.2066 loss_d 1.1743 acc_d 0.418 lam 1.000
+{"epoch": 4, "step": 4725, "time_s": 115.9, "train_loss_y": 0.20096076011026978, "train_acc": 0.9232473544973545, "id_val_acc": 0.9441895113230035, "val_acc": 0.8069275727710291, "test_acc": 0.7432572248218778, "train_loss_d": 1.1661388493088818, "train_domain_acc": 0.4201058201058201, "domain_chance": 0.436615526676178, "lambda_end": 0.9999090119075682, "disc_weight_norm": 101.81945824623108}
+done. best (by OOD val) epoch 4: id_val 0.9442  val 0.8069  test 0.7433  -> runs\dann_lam1_frac0.1_s2

@@ -1,0 +1,30 @@
+{
+  "run": "dann_lam0.1_s0",
+  "method": "dann",
+  "seed": 0,
+  "label_frac": 1.0,
+  "lambda_max": 0.1,
+  "adapt": false,
+  "init_featurizer": null,
+  "selected_by_ood_val": {
+    "id_val": 0.9707687723480334,
+    "val": 0.8344888837955535,
+    "test": 0.6448256401815318,
+    "epoch": 3
+  },
+  "last_epoch": {
+    "epoch": 4,
+    "step": 47255,
+    "time_s": 1068.6,
+    "train_loss_y": 0.08563534908233944,
+    "train_acc": 0.9715340969209607,
+    "id_val_acc": 0.9734207389749702,
+    "val_acc": 0.8263809305523723,
+    "test_acc": 0.5315564229783432,
+    "train_loss_d": 1.035855127886961,
+    "train_domain_acc": 0.43476550100518463,
+    "domain_chance": 0.43662792444229126,
+    "lambda_end": 0.09999091850474387,
+    "disc_weight_norm": 106.27665221691132
+  }
+}

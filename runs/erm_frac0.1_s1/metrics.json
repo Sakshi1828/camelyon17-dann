@@ -1,0 +1,25 @@
+{
+  "run": "erm_frac0.1_s1",
+  "method": "erm",
+  "seed": 1,
+  "label_frac": 0.1,
+  "lambda_max": null,
+  "adapt": false,
+  "init_featurizer": null,
+  "selected_by_ood_val": {
+    "id_val": 0.955989272943981,
+    "val": 0.8352051340820537,
+    "test": 0.7952006960284055,
+    "epoch": 2
+  },
+  "last_epoch": {
+    "epoch": 4,
+    "step": 4725,
+    "time_s": 129.9,
+    "train_loss_y": 0.11819359377893822,
+    "train_acc": 0.9572420634920635,
+    "id_val_acc": 0.9664183551847437,
+    "val_acc": 0.7986190694476277,
+    "test_acc": 0.6856702800573753
+  }
+}

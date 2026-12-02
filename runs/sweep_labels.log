@@ -1,0 +1,110 @@
+skip (done): runs\erm_frac0.01_s0
+skip (done): runs\erm_frac0.01_s1
+skip (done): runs\erm_frac0.01_s2
+C:\Users\ASUS\anaconda3\envs\fai\python.exe train.py --method dann --lambda-max 1 --label-frac 0.01 --seed 0 --out runs --root C:/Users/ASUS/fai_data --no-download
+C:\Users\ASUS\anaconda3\envs\fai\Lib\site-packages\wilds\datasets\camelyon17_dataset.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  self._y_array = torch.LongTensor(self._metadata_df['tumor'].values)
+{"epoch": 0, "step": 94, "time_s": 124.9, "train_loss_y": 0.5107747677792894, "train_acc": 0.75, "id_val_acc": 0.6796185935637664, "val_acc": 0.7409179463671786, "test_acc": 0.6014884661509159, "train_loss_d": 1.7613355054500255, "train_domain_acc": 0.5315824468085106, "domain_chance": 0.4366523325443268, "lambda_end": 0.7570900209287572, "disc_weight_norm": 105.98422455787659}
+{"epoch": 1, "step": 188, "time_s": 112.9, "train_loss_y": 0.6264047210520887, "train_acc": 0.6422872340425532, "id_val_acc": 0.5128724672228844, "val_acc": 0.49979944991978, "test_acc": 0.498459802008136, "train_loss_d": 10.167554145163678, "train_domain_acc": 0.3932845744680851, "domain_chance": 0.4366523325443268, "lambda_end": 0.9632682164634732, "disc_weight_norm": 108.18943309783936}
+ep 2 step 200/470 loss_y 0.6354 loss_d 13.5316 acc_d 0.128 lam 0.971
+{"epoch": 2, "step": 282, "time_s": 112.0, "train_loss_y": 0.6774633222437919, "train_acc": 0.597406914893617, "id_val_acc": 0.5848927294398093, "val_acc": 0.6509855603942242, "test_acc": 0.6430973264044019, "train_loss_d": 8.649428469069461, "train_domain_acc": 0.26761968085106386, "domain_chance": 0.4366523325443268, "lambda_end": 0.9949486769508806, "disc_weight_norm": 106.88691592216492}
+{"epoch": 3, "step": 376, "time_s": 112.4, "train_loss_y": 0.6874642594063536, "train_acc": 0.6087101063829787, "id_val_acc": 0.6557806912991657, "val_acc": 0.675051570020628, "test_acc": 0.33321184188868247, "train_loss_d": 6.011374004343723, "train_domain_acc": 0.3361037234042553, "domain_chance": 0.4366523325443268, "lambda_end": 0.9993148815682622, "disc_weight_norm": 104.67907094955444}
+ep 4 step 400/470 loss_y 0.7061 loss_d 3.2952 acc_d 0.438 lam 1.000
+{"epoch": 4, "step": 470, "time_s": 112.1, "train_loss_y": 0.6299229657396357, "train_acc": 0.6389627659574468, "id_val_acc": 0.6691895113230035, "val_acc": 0.5277045610818244, "test_acc": 0.2975756578173866, "train_loss_d": 2.225302366500205, "train_domain_acc": 0.4627659574468085, "domain_chance": 0.4366523325443268, "lambda_end": 0.9999072518310874, "disc_weight_norm": 103.44974875450134}
+done. best (by OOD val) epoch 0: id_val 0.6796  val 0.7409  test 0.6015  -> runs\dann_lam1_frac0.01_s0
+C:\Users\ASUS\anaconda3\envs\fai\python.exe train.py --method dann --lambda-max 1 --label-frac 0.01 --seed 1 --out runs --root C:/Users/ASUS/fai_data --no-download
+C:\Users\ASUS\anaconda3\envs\fai\Lib\site-packages\wilds\datasets\camelyon17_dataset.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  self._y_array = torch.LongTensor(self._metadata_df['tumor'].values)
+{"epoch": 0, "step": 94, "time_s": 127.5, "train_loss_y": 0.5449525425408749, "train_acc": 0.7200797872340425, "id_val_acc": 0.7014600715137068, "val_acc": 0.6568874627549851, "test_acc": 0.5724833635102405, "train_loss_d": 1.8341532565177756, "train_domain_acc": 0.5571808510638298, "domain_chance": 0.4366523325443268, "lambda_end": 0.7570900209287572, "disc_weight_norm": 106.72765469551086}
+{"epoch": 1, "step": 188, "time_s": 111.6, "train_loss_y": 0.6824716282017688, "train_acc": 0.6422872340425532, "id_val_acc": 0.542580452920143, "val_acc": 0.6540797616319046, "test_acc": 0.2996214169821525, "train_loss_d": 9.187196975058697, "train_domain_acc": 0.3706781914893617, "domain_chance": 0.4366523325443268, "lambda_end": 0.9632682164634732, "disc_weight_norm": 108.15974712371826}
+ep 2 step 200/470 loss_y 0.8362 loss_d 14.8572 acc_d 0.190 lam 0.971
+{"epoch": 2, "step": 282, "time_s": 110.9, "train_loss_y": 0.6802557389786903, "train_acc": 0.617686170212766, "id_val_acc": 0.6257747318235996, "val_acc": 0.6682901673160669, "test_acc": 0.48955957391774635, "train_loss_d": 10.178586498219916, "train_domain_acc": 0.20246010638297873, "domain_chance": 0.4366523325443268, "lambda_end": 0.9949486769508806, "disc_weight_norm": 106.28412389755249}
+{"epoch": 3, "step": 376, "time_s": 111.5, "train_loss_y": 0.6836159752404436, "train_acc": 0.6652260638297872, "id_val_acc": 0.6698450536352801, "val_acc": 0.5709947283978913, "test_acc": 0.6184659157711572, "train_loss_d": 5.764026788955039, "train_domain_acc": 0.3603723404255319, "domain_chance": 0.4366523325443268, "lambda_end": 0.9993148815682622, "disc_weight_norm": 104.42373943328857}
+ep 4 step 400/470 loss_y 0.5846 loss_d 1.3457 acc_d 0.609 lam 1.000
+{"epoch": 4, "step": 470, "time_s": 112.3, "train_loss_y": 0.5150975914711647, "train_acc": 0.7553191489361702, "id_val_acc": 0.7814958283671037, "val_acc": 0.7587096034838414, "test_acc": 0.5087708984880194, "train_loss_d": 1.120975117100046, "train_domain_acc": 0.5904255319148937, "domain_chance": 0.4366523325443268, "lambda_end": 0.9999072518310874, "disc_weight_norm": 103.86255311965942}
+done. best (by OOD val) epoch 4: id_val 0.7815  val 0.7587  test 0.5088  -> runs\dann_lam1_frac0.01_s1
+C:\Users\ASUS\anaconda3\envs\fai\python.exe train.py --method dann --lambda-max 1 --label-frac 0.01 --seed 2 --out runs --root C:/Users/ASUS/fai_data --no-download
+C:\Users\ASUS\anaconda3\envs\fai\Lib\site-packages\wilds\datasets\camelyon17_dataset.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  self._y_array = torch.LongTensor(self._metadata_df['tumor'].values)
+{"epoch": 0, "step": 94, "time_s": 123.9, "train_loss_y": 0.5217791564287023, "train_acc": 0.7480053191489362, "id_val_acc": 0.7137365911799761, "val_acc": 0.7719172587669035, "test_acc": 0.6833188327415525, "train_loss_d": 1.7912326778503174, "train_domain_acc": 0.5448803191489362, "domain_chance": 0.4366523325443268, "lambda_end": 0.7570900209287572, "disc_weight_norm": 106.51825332641602}
+{"epoch": 1, "step": 188, "time_s": 109.3, "train_loss_y": 0.7500099983621151, "train_acc": 0.5289228723404256, "id_val_acc": 0.5066150178784267, "val_acc": 0.5616548246619298, "test_acc": 0.5254426599572036, "train_loss_d": 11.540612804128768, "train_domain_acc": 0.2160904255319149, "domain_chance": 0.4366523325443268, "lambda_end": 0.9632682164634732, "disc_weight_norm": 108.43518328666687}
+ep 2 step 200/470 loss_y 0.7449 loss_d 10.2166 acc_d 0.263 lam 0.971
+{"epoch": 2, "step": 282, "time_s": 110.1, "train_loss_y": 0.7265382554936917, "train_acc": 0.5382313829787234, "id_val_acc": 0.5205303933253874, "val_acc": 0.5029796011918405, "test_acc": 0.47674418604651164, "train_loss_d": 10.584303239558606, "train_domain_acc": 0.21143617021276595, "domain_chance": 0.4366523325443268, "lambda_end": 0.9949486769508806, "disc_weight_norm": 105.84496545791626}
+{"epoch": 3, "step": 376, "time_s": 108.3, "train_loss_y": 0.6823931475903126, "train_acc": 0.5980718085106383, "id_val_acc": 0.6013706793802145, "val_acc": 0.6784322713729085, "test_acc": 0.839948738448515, "train_loss_d": 5.105039564853019, "train_domain_acc": 0.3620345744680851, "domain_chance": 0.4366523325443268, "lambda_end": 0.9993148815682622, "disc_weight_norm": 103.78948545455933}
+ep 4 step 400/470 loss_y 0.5953 loss_d 1.7789 acc_d 0.592 lam 1.000
+{"epoch": 4, "step": 470, "time_s": 108.1, "train_loss_y": 0.5841830943493133, "train_acc": 0.6855053191489362, "id_val_acc": 0.6538438617401668, "val_acc": 0.7275670410268165, "test_acc": 0.7057516401345028, "train_loss_d": 1.6498378394766058, "train_domain_acc": 0.5412234042553191, "domain_chance": 0.4366523325443268, "lambda_end": 0.9999072518310874, "disc_weight_norm": 102.74928498268127}
+done. best (by OOD val) epoch 0: id_val 0.7137  val 0.7719  test 0.6833  -> runs\dann_lam1_frac0.01_s2
+skip (done): runs\erm_frac0.1_s0
+skip (done): runs\erm_frac0.1_s1
+skip (done): runs\erm_frac0.1_s2
+C:\Users\ASUS\anaconda3\envs\fai\python.exe train.py --method dann --lambda-max 1 --label-frac 0.1 --seed 0 --out runs --root C:/Users/ASUS/fai_data --no-download
+C:\Users\ASUS\anaconda3\envs\fai\Lib\site-packages\wilds\datasets\camelyon17_dataset.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  self._y_array = torch.LongTensor(self._metadata_df['tumor'].values)
+ep 0 step 200/4725 loss_y 0.3823 loss_d 1.3470 acc_d 0.609 lam 0.208
+ep 0 step 400/4725 loss_y 0.3962 loss_d 2.0022 acc_d 0.579 lam 0.399
+ep 0 step 600/4725 loss_y 0.3795 loss_d 1.9480 acc_d 0.549 lam 0.561
+ep 0 step 800/4725 loss_y 0.3897 loss_d 2.0205 acc_d 0.537 lam 0.689
+{"epoch": 0, "step": 945, "time_s": 137.7, "train_loss_y": 0.42110507169728556, "train_acc": 0.8150462962962963, "id_val_acc": 0.7102800953516091, "val_acc": 0.7589388035755215, "test_acc": 0.26413807698638514, "train_loss_d": 2.4842185497914673, "train_domain_acc": 0.5302910052910053, "domain_chance": 0.436615526676178, "lambda_end": 0.7611493803756493, "disc_weight_norm": 108.28164458274841}
+ep 1 step 1000/4725 loss_y 0.4891 loss_d 1.7878 acc_d 0.537 lam 0.785
+ep 1 step 1200/4725 loss_y 0.4378 loss_d 1.3357 acc_d 0.553 lam 0.853
+ep 1 step 1400/4725 loss_y 0.3822 loss_d 1.2699 acc_d 0.534 lam 0.902
+ep 1 step 1600/4725 loss_y 0.3625 loss_d 1.2596 acc_d 0.521 lam 0.934
+ep 1 step 1800/4725 loss_y 0.3521 loss_d 1.2495 acc_d 0.513 lam 0.957
+{"epoch": 1, "step": 1890, "time_s": 126.5, "train_loss_y": 0.3459502030617346, "train_acc": 0.8543981481481482, "id_val_acc": 0.9113825983313468, "val_acc": 0.7493696997478799, "test_acc": 0.5479812824793661, "train_loss_d": 1.2395418351289456, "train_domain_acc": 0.5062169312169312, "domain_chance": 0.436615526676178, "lambda_end": 0.9639527409801478, "disc_weight_norm": 105.56720542907715}
+ep 2 step 2000/4725 loss_y 0.2542 loss_d 1.1221 acc_d 0.473 lam 0.971
+ep 2 step 2200/4725 loss_y 0.2582 loss_d 1.1977 acc_d 0.447 lam 0.981
+ep 2 step 2400/4725 loss_y 0.2495 loss_d 1.2122 acc_d 0.438 lam 0.988
+ep 2 step 2600/4725 loss_y 0.2489 loss_d 1.2453 acc_d 0.431 lam 0.992
+ep 2 step 2800/4725 loss_y 0.2457 loss_d 1.2541 acc_d 0.428 lam 0.995
+{"epoch": 2, "step": 2835, "time_s": 126.0, "train_loss_y": 0.24345733618767804, "train_acc": 0.9044642857142857, "id_val_acc": 0.9287842669845053, "val_acc": 0.7972152188860876, "test_acc": 0.5031509394032027, "train_loss_d": 1.2559572078563548, "train_domain_acc": 0.428505291005291, "domain_chance": 0.436615526676178, "lambda_end": 0.995044302434829, "disc_weight_norm": 104.5511372089386}
+ep 3 step 3000/4725 loss_y 0.2417 loss_d 1.2241 acc_d 0.419 lam 0.997
+ep 3 step 3200/4725 loss_y 0.2274 loss_d 1.2012 acc_d 0.423 lam 0.998
+ep 3 step 3400/4725 loss_y 0.2340 loss_d 1.1998 acc_d 0.422 lam 0.998
+ep 3 step 3600/4725 loss_y 0.2259 loss_d 1.1962 acc_d 0.422 lam 0.999
+{"epoch": 3, "step": 3780, "time_s": 126.8, "train_loss_y": 0.2239204096258002, "train_acc": 0.9124669312169312, "id_val_acc": 0.9332240762812872, "val_acc": 0.7842367636947055, "test_acc": 0.5534248830154961, "train_loss_d": 1.1904810544044253, "train_domain_acc": 0.42291666666666666, "domain_chance": 0.436615526676178, "lambda_end": 0.9993278792420024, "disc_weight_norm": 103.29263281822205}
+ep 4 step 3800/4725 loss_y 0.1961 loss_d 1.1897 acc_d 0.408 lam 0.999
+ep 4 step 4000/4725 loss_y 0.2116 loss_d 1.2020 acc_d 0.420 lam 1.000
+ep 4 step 4200/4725 loss_y 0.2048 loss_d 1.1652 acc_d 0.422 lam 1.000
+ep 4 step 4400/4725 loss_y 0.2025 loss_d 1.1489 acc_d 0.421 lam 1.000
+ep 4 step 4600/4725 loss_y 0.1985 loss_d 1.1410 acc_d 0.419 lam 1.000
+{"epoch": 4, "step": 4725, "time_s": 125.8, "train_loss_y": 0.1978544167661793, "train_acc": 0.9250330687830688, "id_val_acc": 0.9207985697258642, "val_acc": 0.8104515241806096, "test_acc": 0.6306228983939615, "train_loss_d": 1.1404534162036957, "train_domain_acc": 0.417526455026455, "domain_chance": 0.436615526676178, "lambda_end": 0.9999090119075682, "disc_weight_norm": 101.94968616962433}
+done. best (by OOD val) epoch 4: id_val 0.9208  val 0.8105  test 0.6306  -> runs\dann_lam1_frac0.1_s0
+C:\Users\ASUS\anaconda3\envs\fai\python.exe train.py --method dann --lambda-max 1 --label-frac 0.1 --seed 1 --out runs --root C:/Users/ASUS/fai_data --no-download
+C:\Users\ASUS\anaconda3\envs\fai\Lib\site-packages\wilds\datasets\camelyon17_dataset.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  self._y_array = torch.LongTensor(self._metadata_df['tumor'].values)
+ep 0 step 200/4725 loss_y 0.3843 loss_d 1.3835 acc_d 0.598 lam 0.208
+ep 0 step 400/4725 loss_y 0.3686 loss_d 1.6289 acc_d 0.585 lam 0.399
+ep 0 step 600/4725 loss_y 0.4180 loss_d 2.6681 acc_d 0.561 lam 0.561
+ep 0 step 800/4725 loss_y 0.4085 loss_d 2.3679 acc_d 0.542 lam 0.689
+{"epoch": 0, "step": 945, "time_s": 137.4, "train_loss_y": 0.39658498983219187, "train_acc": 0.8333994708994709, "id_val_acc": 0.8980333730631704, "val_acc": 0.7795668118267247, "test_acc": 0.5044559926634844, "train_loss_d": 2.209847163050263, "train_domain_acc": 0.5333333333333333, "domain_chance": 0.436615526676178, "lambda_end": 0.7611493803756493, "disc_weight_norm": 108.32198691368103}
+ep 1 step 1000/4725 loss_y 0.3586 loss_d 1.5134 acc_d 0.476 lam 0.785
+ep 1 step 1200/4725 loss_y 0.3224 loss_d 1.3945 acc_d 0.450 lam 0.853
+ep 1 step 1400/4725 loss_y 0.3086 loss_d 1.3318 acc_d 0.450 lam 0.902
+ep 1 step 1600/4725 loss_y 0.2974 loss_d 1.3312 acc_d 0.447 lam 0.934
+ep 1 step 1800/4725 loss_y 0.2926 loss_d 1.3256 acc_d 0.444 lam 0.957
+{"epoch": 1, "step": 1890, "time_s": 126.2, "train_loss_y": 0.29000717973898327, "train_acc": 0.8836640211640212, "id_val_acc": 0.9126638855780691, "val_acc": 0.7681068072427228, "test_acc": 0.5257483481082607, "train_loss_d": 1.3268931270907165, "train_domain_acc": 0.44173280423280425, "domain_chance": 0.436615526676178, "lambda_end": 0.9639527409801478, "disc_weight_norm": 106.95116066932678}
+ep 2 step 2000/4725 loss_y 0.2734 loss_d 1.2813 acc_d 0.425 lam 0.971
+ep 2 step 2200/4725 loss_y 0.2562 loss_d 1.3204 acc_d 0.422 lam 0.981
+ep 2 step 2400/4725 loss_y 0.2651 loss_d 1.3114 acc_d 0.425 lam 0.988
+ep 2 step 2600/4725 loss_y 0.2575 loss_d 1.2929 acc_d 0.434 lam 0.992
+ep 2 step 2800/4725 loss_y 0.2510 loss_d 1.2754 acc_d 0.435 lam 0.995
+{"epoch": 2, "step": 2835, "time_s": 125.4, "train_loss_y": 0.25070719750469955, "train_acc": 0.9010912698412699, "id_val_acc": 0.9297675804529202, "val_acc": 0.8207368782947513, "test_acc": 0.710184118324829, "train_loss_d": 1.2727912332015063, "train_domain_acc": 0.4339616402116402, "domain_chance": 0.436615526676178, "lambda_end": 0.995044302434829, "disc_weight_norm": 105.56978058815002}
+ep 3 step 3000/4725 loss_y 0.2192 loss_d 1.1918 acc_d 0.410 lam 0.997
+ep 3 step 3200/4725 loss_y 0.2208 loss_d 1.2161 acc_d 0.413 lam 0.998
+ep 3 step 3400/4725 loss_y 0.2182 loss_d 1.2193 acc_d 0.412 lam 0.998
+ep 3 step 3600/4725 loss_y 0.2155 loss_d 1.2153 acc_d 0.415 lam 0.999
+{"epoch": 3, "step": 3780, "time_s": 126.1, "train_loss_y": 0.20914030700291275, "train_acc": 0.9213624338624339, "id_val_acc": 0.9435339690107271, "val_acc": 0.7917717167086867, "test_acc": 0.6696804383097796, "train_loss_d": 1.2084665048690069, "train_domain_acc": 0.4168320105820106, "domain_chance": 0.436615526676178, "lambda_end": 0.9993278792420024, "disc_weight_norm": 104.36069011688232}
+ep 4 step 3800/4725 loss_y 0.2025 loss_d 1.1469 acc_d 0.466 lam 0.999
+ep 4 step 4000/4725 loss_y 0.1981 loss_d 1.1763 acc_d 0.430 lam 1.000
+ep 4 step 4200/4725 loss_y 0.2037 loss_d 1.1637 acc_d 0.429 lam 1.000
+ep 4 step 4400/4725 loss_y 0.2162 loss_d 1.1545 acc_d 0.428 lam 1.000
+ep 4 step 4600/4725 loss_y 0.2138 loss_d 1.1542 acc_d 0.428 lam 1.000
+{"epoch": 4, "step": 4725, "time_s": 126.0, "train_loss_y": 0.21561530073168417, "train_acc": 0.9174603174603174, "id_val_acc": 0.932181168057211, "val_acc": 0.7914852165940867, "test_acc": 0.7152632445270064, "train_loss_d": 1.1524672373262033, "train_domain_acc": 0.42662037037037037, "domain_chance": 0.436615526676178, "lambda_end": 0.9999090119075682, "disc_weight_norm": 102.55112409591675}
+done. best (by OOD val) epoch 2: id_val 0.9298  val 0.8207  test 0.7102  -> runs\dann_lam1_frac0.1_s1
+C:\Users\ASUS\anaconda3\envs\fai\python.exe train.py --method dann --lambda-max 1 --label-frac 0.1 --seed 2 --out runs --root C:/Users/ASUS/fai_data --no-download
+C:\Users\ASUS\anaconda3\envs\fai\Lib\site-packages\wilds\datasets\camelyon17_dataset.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  self._y_array = torch.LongTensor(self._metadata_df['tumor'].values)
+ep 0 step 200/4725 loss_y 0.3804 loss_d 1.3745 acc_d 0.594 lam 0.208
+ep 0 step 400/4725 loss_y 0.3640 loss_d 1.5926 acc_d 0.575 lam 0.399
+ep 0 step 600/4725 loss_y 0.3967 loss_d 2.2827 acc_d 0.553 lam 0.561
+ep 0 step 800/4725 loss_y 0.4476 loss_d 2.3342 acc_d 0.553 lam 0.689
