@@ -4,6 +4,8 @@
     python sweep.py lambda    # DANN lambda_max in {0.1, 0.3, 1, 3}, 3 seeds  (lambda sensitivity)
     python sweep.py labels    # ERM and DANN at 1%, 10% labels, 3 seeds       (label efficiency)
     python sweep.py adapt     # DANN + unlabelled test-hospital patches, 3 seeds (DA extension)
+    python sweep.py simclr    # SimCLR encoder: linear probe + fine-tune at 100/10/1% labels, 3 seeds
+                              # (expects simclr_s0.5_e30.pth here; another file: -- --init-featurizer X.pth)
     python sweep.py main --dry-run      # print the commands only
 
 Extra arguments after `--` are passed to every train.py call, e.g.
@@ -18,12 +20,18 @@ import sys
 from pathlib import Path
 
 SEEDS = (0, 1, 2)
+SIMCLR_CKPT = "simclr_s0.5_e30.pth"
 GRIDS = {
     "main": [["--method", "erm"], ["--method", "dann", "--lambda-max", "1"]],
     "lambda": [["--method", "dann", "--lambda-max", str(l)] for l in (0.1, 0.3, 1, 3)],
     "labels": [[*m, "--label-frac", f] for f in ("0.01", "0.1")
                for m in (["--method", "erm"], ["--method", "dann", "--lambda-max", "1"])],
     "adapt": [["--method", "dann", "--lambda-max", "1", "--adapt"]],
+    # Partner's SimCLR encoder (SimClr.ipynb), run through the same pipeline as ERM/DANN:
+    # same label subsets, OOD-val model selection, precise BN and evaluation.
+    "simclr": [["--method", "erm", "--init-featurizer", SIMCLR_CKPT, *mode, *frac]
+               for frac in ([], ["--label-frac", "0.1"], ["--label-frac", "0.01"])
+               for mode in (["--freeze-featurizer"], [])],
 }
 
 

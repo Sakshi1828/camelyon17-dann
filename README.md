@@ -66,7 +66,7 @@ common/evaluation.py  shared accuracy / prediction / feature extraction
 train.py              --method erm | dann   (one script, so both methods share every other detail)
 evaluate.py           per-split + per-hospital accuracy, features.npz, most-confident-error grid
 analysis/features.py  t-SNE coloured by hospital and label + hospital-prediction probe
-sweep.py              the experiment grids: main, lambda, labels, adapt (3 seeds each)
+sweep.py              the experiment grids: main, lambda, labels, adapt, simclr (3 seeds each)
 aggregate.py          mean ± std over seeds -> runs/results.md and runs/results.csv
 ```
 
@@ -96,6 +96,7 @@ python train.py --method dann --data synthetic --synthetic-n 400 --epochs 6 --nu
 | λ sensitivity | `python sweep.py lambda` |
 | Label efficiency (1%, 10%; 100% comes from `main`) | `python sweep.py labels` |
 | DA extension (unlabelled test-hospital patches; not run for the results above) | `python sweep.py adapt` |
+| SimCLR encoder: linear probe + fine-tune, 100/10/1% labels (needs `simclr_s0.5_e30.pth`) | `python sweep.py simclr` |
 | Per-run eval, features, failure grid | `python evaluate.py runs/<run>` |
 | t-SNE + hospital probe | `python analysis/features.py runs/erm_s0 runs/dann_lam1_s0` |
 | Final table | `python aggregate.py` |

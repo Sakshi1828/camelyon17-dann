@@ -6,6 +6,7 @@ Examples
     python train.py --method dann --adapt              # DA extension: unlabelled test-hospital patches
     python train.py --method erm --label-frac 0.1      # label-efficiency run
     python train.py --method erm --init-featurizer simclr_encoder.pt   # fine-tune a SimCLR encoder
+    python train.py --method erm --init-featurizer simclr_encoder.pt --freeze-featurizer   # linear probe
     python train.py --data synthetic --epochs 2        # smoke test, no download
 
 Model selection follows WILDS: the checkpoint with the best OOD-validation
@@ -52,7 +53,11 @@ def parse_args(argv=None):
     p.add_argument("--subset-seed", type=int, default=0, help="fixes WHICH labels are kept")
     p.add_argument("--color-jitter", action="store_true")
     p.add_argument("--imagenet-init", action="store_true")
-    p.add_argument("--init-featurizer", default=None, help="path to a Featurizer state_dict (e.g. SimCLR)")
+    p.add_argument("--init-featurizer", default=None,
+                   help="encoder weights to start from (e.g. SimCLR): a Featurizer state_dict or a "
+                        "plain torchvision ResNet-18 state_dict with fc removed")
+    p.add_argument("--freeze-featurizer", action="store_true",
+                   help="linear probe: keep G_f fixed (weights and BatchNorm) and train only G_y")
     p.add_argument("--synthetic-n", type=int, default=200)
     p.add_argument("--bn-batches", type=int, default=200,
                    help="training batches used to recompute BatchNorm stats before each eval (0 = off)")
@@ -79,15 +84,37 @@ def run_name(a):
         parts.append(f"frac{a.label_frac:g}")
     if a.init_featurizer:
         parts.append("init-" + Path(a.init_featurizer).stem)
+    if a.freeze_featurizer:
+        parts.append("lin")
     if a.data != "camelyon":
         parts.append(a.data)
     return "_".join(parts) + f"_s{a.seed}"
+
+
+def load_featurizer_weights(featurizer, path):
+    """Load encoder weights saved in any of the formats we have met:
+    Featurizer().state_dict() (keys 'net.*'), a bare torchvision ResNet-18 state_dict
+    (keys 'conv1.*', 'layer1.*', ... as SimClr.ipynb saves model.encoder), or a whole
+    SimCLRModel state_dict (keys 'encoder.*', projection head dropped)."""
+    sd = torch.load(path, map_location="cpu")
+    if isinstance(sd, dict) and "model" in sd and isinstance(sd["model"], dict):
+        sd = sd["model"]
+    if any(k.startswith("encoder.") for k in sd):
+        sd = {k[len("encoder."):]: v for k, v in sd.items() if k.startswith("encoder.")}
+    sd = {k: v for k, v in sd.items() if not k.startswith(("projector.", "fc."))}
+    if not any(k.startswith("net.") for k in sd):
+        sd = {"net." + k: v for k, v in sd.items()}
+    featurizer.load_state_dict(sd)  # strict: a wrong file fails loudly here
 
 
 def main(argv=None):
     a = parse_args(argv)
     if a.adapt and a.method != "dann":
         raise SystemExit("--adapt only applies to --method dann")
+    if a.freeze_featurizer and a.method != "erm":
+        raise SystemExit("--freeze-featurizer (linear probe) only applies to --method erm")
+    if a.freeze_featurizer and not a.init_featurizer:
+        raise SystemExit("--freeze-featurizer needs --init-featurizer (a frozen random encoder is meaningless)")
     set_seed(a.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     amp = not a.no_amp and device.type == "cuda"
@@ -104,11 +131,20 @@ def main(argv=None):
     model = TumourNet(n_domains=num_domains(a.adapt) if dann else 0,
                       imagenet_init=a.imagenet_init).to(device)
     if a.init_featurizer:
-        model.featurizer.load_state_dict(torch.load(a.init_featurizer, map_location="cpu"))
+        load_featurizer_weights(model.featurizer, a.init_featurizer)
         print(f"loaded featurizer weights from {a.init_featurizer}")
 
-    groups = [{"params": list(model.featurizer.parameters()) + list(model.classifier.parameters()),
-               "lr": a.lr}]
+    if a.freeze_featurizer:
+        for p_ in model.featurizer.parameters():
+            p_.requires_grad = False
+        # SimCLR's BatchNorm statistics come from colour-jittered views; re-estimate them
+        # once on plain training patches. They then stay fixed while the head trains.
+        if a.bn_batches > 0:
+            recompute_bn_stats(model, train_loader, device, a.bn_batches, amp)
+        groups = [{"params": model.classifier.parameters(), "lr": a.lr}]
+    else:
+        groups = [{"params": list(model.featurizer.parameters()) + list(model.classifier.parameters()),
+                   "lr": a.lr}]
     if dann:
         # G_d gets its own weight decay. With the shared 1e-2, G_d's weights decayed to
         # exactly zero within one epoch: it then output the hospital prior for every
@@ -136,6 +172,8 @@ def main(argv=None):
     step = 0
     for epoch in range(a.epochs):
         model.train()
+        if a.freeze_featurizer:
+            model.featurizer.eval()  # frozen BatchNorm statistics too
         t0 = time.time()
         agg = {"loss_y": 0.0, "loss_d": 0.0, "acc_y": 0.0, "acc_d": 0.0, "n": 0}
         for i, (x, y, h) in enumerate(train_loader):
@@ -186,7 +224,7 @@ def main(argv=None):
                     msg += f" loss_d {agg['loss_d']/agg['n']:.4f} acc_d {agg['acc_d']/agg['n']:.3f} lam {lam:.3f}"
                 print(msg, flush=True)
 
-        if a.bn_batches > 0:
+        if a.bn_batches > 0 and not a.freeze_featurizer:
             recompute_bn_stats(model, train_loader, device, a.bn_batches, amp)
         accs = evaluate_splits(model, eval_loaders, device, amp)
         rec = {"epoch": epoch, "step": step, "time_s": round(time.time() - t0, 1),
@@ -211,7 +249,7 @@ def main(argv=None):
 
     metrics = {"run": out.name, "method": a.method, "seed": a.seed, "label_frac": a.label_frac,
                "lambda_max": a.lambda_max if dann else None, "adapt": a.adapt,
-               "init_featurizer": a.init_featurizer,
+               "init_featurizer": a.init_featurizer, "freeze_featurizer": a.freeze_featurizer,
                "selected_by_ood_val": best, "last_epoch": history[-1]}
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
     print(f"done. best (by OOD val) epoch {best['epoch']}: "
