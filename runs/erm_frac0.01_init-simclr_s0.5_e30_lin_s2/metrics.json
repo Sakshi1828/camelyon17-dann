@@ -1,0 +1,26 @@
+{
+  "run": "erm_frac0.01_init-simclr_s0.5_e30_lin_s2",
+  "method": "erm",
+  "seed": 2,
+  "label_frac": 0.01,
+  "lambda_max": null,
+  "adapt": false,
+  "init_featurizer": "simclr_s0.5_e30.pth",
+  "freeze_featurizer": true,
+  "selected_by_ood_val": {
+    "id_val": 0.9192491060786651,
+    "val": 0.7936339674535869,
+    "test": 0.8361746655066193,
+    "epoch": 2
+  },
+  "last_epoch": {
+    "epoch": 4,
+    "step": 470,
+    "time_s": 114.5,
+    "train_loss_y": 0.18816330902119902,
+    "train_acc": 0.9305186170212766,
+    "id_val_acc": 0.9227949940405245,
+    "val_acc": 0.7403162961265185,
+    "test_acc": 0.7955063841794625
+  }
+}

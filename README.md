@@ -45,6 +45,31 @@ Full table: [`runs/results.md`](runs/results.md).
 
 ![t-SNE of DANN (λ = 1) features, coloured by hospital and by label](assets/tsne_dann_lam1.png)
 
+### Comparison with SimCLR pre-training (teammate's method, same pipeline)
+
+SimCLR encoder pre-trained without labels on 30k patches from the training hospitals (30 epochs,
+batch 256, τ = 0.5, colour-jitter strength 0.5; `pretrain_simclr.py`), then trained on labels through the
+same `train.py`, label subsets, hospital-1 model selection and evaluation as ERM and DANN. 3 seeds each.
+
+| Method | Labels | In-distribution val | Unseen test hospital | Gap | Hospital probe |
+|---|---|---|---|---|---|
+| SimCLR + linear probe | 100% | 93.4 ± 0.3 | **86.8 ± 0.8** | 6.6 ± 0.9 | 90.2 ± 0.1 |
+| SimCLR + fine-tune | 100% | 97.3 ± 0.3 | 73.8 ± 2.8 | 23.5 ± 2.8 | 86.7 ± 8.0 |
+| SimCLR + linear probe | 10% | 92.5 ± 0.5 | 85.1 ± 1.6 | 7.4 ± 1.2 | 90.1 ± 0.0 |
+| SimCLR + fine-tune | 10% | 95.4 ± 0.6 | 78.2 ± 1.3 | 17.2 ± 1.7 | 88.8 ± 1.0 |
+| SimCLR + linear probe | 1% | 92.0 ± 0.3 | 83.8 ± 0.8 | 8.2 ± 1.1 | 90.0 ± 0.1 |
+| SimCLR + fine-tune | 1% | 93.1 ± 0.1 | 81.6 ± 0.5 | 11.5 ± 0.6 | 89.7 ± 1.1 |
+
+* **SimCLR transfers far better:** a frozen SimCLR encoder reaches 86.8% on the unseen hospital, about 20
+  points above ERM and DANN, with a much smaller seed spread. Even with 1% of the labels it beats ERM with all of them.
+* **Fine-tuning gives some of that back.** Updating the encoder on source labels raises in-distribution
+  accuracy but lowers test-hospital accuracy (73.8% vs 86.8%).
+* **Robust features do not need to be hospital-invariant.** SimCLR features identify the hospital *more*
+  reliably (probe ≈ 90%) than ERM's (81%), yet transfer best. Removing hospital information, DANN's goal,
+  was not what made the difference here.
+* For reference, the WILDS leaderboard reports ERM 70.3 ± 6.4, DANN 68.4 ± 9.2 and SwAV 91.4 ± 2.0 on this
+  test hospital (DenseNet-121; DANN and SwAV also use unlabelled target-hospital data).
+
 ## Three silent bugs I found in DANN training
 
 Each one made DANN quietly train as plain ERM, or made results depend on noise. They are fixed in the

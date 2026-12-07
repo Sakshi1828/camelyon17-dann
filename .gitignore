@@ -9,3 +9,7 @@ runs_verify/
 __pycache__/
 # Per-run failure grids (~2 MB each); one example is in assets/
 runs/*/errors_test.png
+# SimCLR pre-training checkpoint with optimizer state, and run logs
+*.ckpt
+simclr_*.log
+simclr_s0.5_e30.pth
