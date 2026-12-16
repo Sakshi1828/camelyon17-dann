@@ -184,3 +184,20 @@ For a quick first real run, cap the steps per epoch:
   statistics have not converged yet. Real runs have thousands of steps per epoch, so this
   doesn't arise there.
 * **Variance across seeds** is large on Camelyon17. Always compare mean ± std over ≥ 3 seeds.
+
+## Colour-jitter augmentation for ERM and DANN
+
+To test whether stain colour is what limits transfer, ERM and DANN (λ = 0.3) were retrained with
+colour-jitter augmentation (`--color-jitter`: brightness, contrast, saturation 0.2, hue 0.05), 3 seeds each:
+
+| config | ID val | OOD val (H1) | test (H2) | hospital probe |
+|---|---|---|---|---|
+| ERM | 96.9 ± 0.4 | 81.2 ± 1.7 | 66.6 ± 5.0 | 81.1 |
+| ERM + colour jitter | 96.7 ± 0.8 | 91.2 ± 0.6 | **87.9 ± 1.0** | 72.0 |
+| DANN λ=0.3 | 97.5 ± 0.4 | 85.7 ± 2.3 | 66.4 ± 6.9 | 70.7 |
+| DANN λ=0.3 + colour jitter | 96.8 ± 0.4 | 91.3 ± 1.1 | 86.5 ± 5.3 | 74.4 |
+
+Colour jitter raises both by about 20 points, to the level of the frozen SimCLR encoder (86.8 ± 0.8);
+DANN adds nothing on top of it. Reproduce with
+`python train.py --method erm --color-jitter --name erm_cj_s0 --seed 0 --root <data dir>` and
+`python train.py --method dann --lambda-max 0.3 --color-jitter --name dann_lam0.3_cj_s0 --seed 0 --root <data dir>`.

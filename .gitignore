@@ -13,3 +13,4 @@ runs/*/errors_test.png
 *.ckpt
 simclr_*.log
 simclr_s0.5_e30.pth
+cj_*.log
